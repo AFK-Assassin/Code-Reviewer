@@ -1,0 +1,13 @@
+const aiServices = require('../services/ai.services');
+
+module.exports.getReview = async(req,res) => {
+
+    const code = req.body.code;
+
+    if(!code){
+        res.status(400).send("code is required...")
+    }
+    const response = await aiServices(code);
+    res.send(response);
+
+}
