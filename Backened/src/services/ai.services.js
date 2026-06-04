@@ -6,8 +6,9 @@ const ai = new GoogleGenAI({
 });
 
 async function generateContent(code) {
+  try{
   const response = await ai.models.generateContent({
-    model: "gemini-3.5-flash",
+    model: "gemini-3.1-flash-lite",
     contents: code,
    systemInstruction: `
 You are a senior software engineer and expert code reviewer with 7+ years of experience.
@@ -68,6 +69,9 @@ Simple function with a syntax issue. After fixing, the implementation is clean a
   });
 
     return response.text;
+}catch (error){
+console.error(error.response?.data || error.message);
+}
 }
 
 module.exports = generateContent;
